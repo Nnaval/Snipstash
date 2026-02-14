@@ -1,4 +1,5 @@
 import { db } from "@/lib/db";
+import { auth } from "@/lib/auth";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Calendar, Clock, User } from "lucide-react";
@@ -35,6 +36,7 @@ export async function generateMetadata({ params }) {
 
 export default async function PublicSnippetPage({ params }) {
   const { id } = await params;
+  const session = await auth();
 
   const snippet = await db.snippet.findUnique({
     where: { id },
@@ -152,28 +154,30 @@ export default async function PublicSnippetPage({ params }) {
       </div>
 
       {/* CTA for unauthenticated users */}
-      <div className="mt-8 rounded-2xl bg-card p-8 text-center ring-1 ring-border/50">
-        <h2 className="text-lg font-semibold text-foreground">
-          Save and organize your own snippets
-        </h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Join SnipStash to create, tag, and manage your code snippets.
-        </p>
-        <div className="mt-4 flex items-center justify-center gap-3">
-          <Link
-            href="/register"
-            className="rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-accent-foreground shadow-lg shadow-accent/25 transition-all duration-300 hover:bg-accent-hover hover:shadow-accent/40 hover:-translate-y-0.5"
-          >
-            Get Started Free
-          </Link>
-          <Link
-            href="/login"
-            className="rounded-lg px-5 py-2.5 text-sm font-medium text-muted-foreground transition-all duration-200 hover:bg-muted hover:text-foreground"
-          >
-            Sign In
-          </Link>
+      {!session && (
+        <div className="mt-8 rounded-2xl bg-card p-8 text-center ring-1 ring-border/50">
+          <h2 className="text-lg font-semibold text-foreground">
+            Save and organize your own snippets
+          </h2>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Join SnipStash to create, tag, and manage your code snippets.
+          </p>
+          <div className="mt-4 flex items-center justify-center gap-3">
+            <Link
+              href="/register"
+              className="rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-accent-foreground shadow-lg shadow-accent/25 transition-all duration-300 hover:bg-accent-hover hover:shadow-accent/40 hover:-translate-y-0.5"
+            >
+              Get Started Free
+            </Link>
+            <Link
+              href="/login"
+              className="rounded-lg px-5 py-2.5 text-sm font-medium text-muted-foreground transition-all duration-200 hover:bg-muted hover:text-foreground"
+            >
+              Sign In
+            </Link>
+          </div>
         </div>
-      </div>
+      )}
     </>
   );
 }
