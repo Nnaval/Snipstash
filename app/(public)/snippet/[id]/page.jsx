@@ -7,13 +7,25 @@ import { LANGUAGES } from "@/lib/languages";
 import CodeBlock from "@/components/snippet/CodeBlock";
 import CopyButton from "@/components/snippet/CopyButton";
 import ShareButton from "@/components/snippet/ShareButton";
+import { unstable_cache } from "next/cache";
+
+const getPublicSnippet = unstable_cache(
+  async (id) => {
+    return db.snippet.findUnique({
+      where: { id },
+      include: {
+        user: { select: { id: true, name: true, image: true } },
+        tags: { include: { tag: true } },
+      },
+    });
+  },
+  ["public-snippet"],
+  { revalidate: 60, tags: ["public-snippets"] }
+);
 
 export async function generateMetadata({ params }) {
   const { id } = await params;
-  const snippet = await db.snippet.findUnique({
-    where: { id, isPublic: true },
-    select: { title: true, description: true, language: true },
-  });
+  const snippet = await getPublicSnippet(id);
 
   if (!snippet) {
     return { title: "Snippet Not Found - SnipStash" };
@@ -38,13 +50,7 @@ export default async function PublicSnippetPage({ params }) {
   const { id } = await params;
   const session = await auth();
 
-  const snippet = await db.snippet.findUnique({
-    where: { id },
-    include: {
-      user: { select: { id: true, name: true, image: true } },
-      tags: { include: { tag: true } },
-    },
-  });
+  const snippet = await getPublicSnippet(id);
 
   if (!snippet || !snippet.isPublic) {
     notFound();

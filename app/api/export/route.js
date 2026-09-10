@@ -11,7 +11,13 @@ export async function GET(request) {
   const { searchParams } = new URL(request.url);
   const format = searchParams.get("format") || "json";
 
+  const EXPORT_LIMIT = 500;
+
   try {
+    const totalCount = await db.snippet.count({
+      where: { userId: session.user.id },
+    });
+
     const snippets = await db.snippet.findMany({
       where: { userId: session.user.id },
       include: {
@@ -19,7 +25,10 @@ export async function GET(request) {
         collection: true,
       },
       orderBy: { createdAt: "desc" },
+      take: EXPORT_LIMIT,
     });
+
+    const truncated = totalCount > EXPORT_LIMIT;
 
     if (format === "markdown") {
       const md = snippets
@@ -37,7 +46,10 @@ export async function GET(request) {
         })
         .join("\n---\n\n");
 
-      const content = `# SnipStash Export\n\n${snippets.length} snippet${snippets.length === 1 ? "" : "s"}\n\n---\n\n${md}`;
+      const warning = truncated
+        ? `> ⚠️ Export limited to ${EXPORT_LIMIT} snippets. You have ${totalCount} total. The most recent ${EXPORT_LIMIT} are included.\n\n`
+        : "";
+      const content = `# SnipStash Export\n\n${snippets.length} snippet${snippets.length === 1 ? "" : "s"}${truncated ? ` (of ${totalCount} total)` : ""}\n\n---\n\n${warning}${md}`;
 
       return new Response(content, {
         headers: {
@@ -60,7 +72,15 @@ export async function GET(request) {
       updatedAt: s.updatedAt.toISOString(),
     }));
 
-    return new Response(JSON.stringify(data, null, 2), {
+    const json = {
+      exported: snippets.length,
+      total: totalCount,
+      truncated,
+      ...(truncated && { warning: `Export limited to ${EXPORT_LIMIT} snippets. The most recent ${EXPORT_LIMIT} are included.` }),
+      snippets: data,
+    };
+
+    return new Response(JSON.stringify(json, null, 2), {
       headers: {
         "Content-Type": "application/json; charset=utf-8",
         "Content-Disposition": 'attachment; filename="snipstash-export.json"',
