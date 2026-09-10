@@ -1,51 +1,30 @@
 "use client";
 
 import { useRef, useState, useEffect } from "react";
-import { Code2, FolderOpen, Tag, Search, Share2, Zap } from "lucide-react";
+import { Code2, FolderOpen, Share2 } from "lucide-react";
 import { useInView } from "@/hooks/useInView";
 
 const features = [
   {
     icon: Code2,
-    title: "Syntax Highlighting",
+    title: "Write & Highlight",
     description:
-      "Beautiful code display with support for 100+ programming languages.",
+      "A distraction-free editor with beautiful syntax highlighting for 19+ languages. Fast, minimal, and built for how developers actually work.",
     gradient: "from-blue-500 to-cyan-500",
   },
   {
     icon: FolderOpen,
-    title: "Collections",
+    title: "Organize Everything",
     description:
-      "Group related snippets into collections for quick access and organization.",
+      "Group snippets into collections and tag them with custom labels. Whether you have 10 snippets or 1,000 — find what you need instantly.",
     gradient: "from-accent to-purple-500",
   },
   {
-    icon: Tag,
-    title: "Smart Tagging",
-    description:
-      "Tag your snippets with custom labels to categorize and filter them easily.",
-    gradient: "from-orange-500 to-pink-500",
-  },
-  {
-    icon: Search,
-    title: "Instant Search",
-    description:
-      "Find any snippet in milliseconds with powerful full-text search.",
-    gradient: "from-green-500 to-emerald-500",
-  },
-  {
     icon: Share2,
-    title: "Share Publicly",
+    title: "Search & Share",
     description:
-      "Share useful snippets with the community via public links.",
+      "Full-text search across all your snippets in milliseconds. Make any snippet public and share it with your team via a single link.",
     gradient: "from-pink-500 to-rose-500",
-  },
-  {
-    icon: Zap,
-    title: "Fast & Lightweight",
-    description:
-      "Built for speed with a minimal, distraction-free interface.",
-    gradient: "from-yellow-500 to-orange-500",
   },
 ];
 
@@ -138,7 +117,7 @@ export function FeaturesSection() {
           </p>
         </div>
 
-        <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-16 grid gap-6 sm:grid-cols-3">
           {features.map((feature) => (
             <FeatureCard key={feature.title} feature={feature} />
           ))}

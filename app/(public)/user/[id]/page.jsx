@@ -1,5 +1,6 @@
 import { db } from "@/lib/db";
 import { notFound } from "next/navigation";
+import Image from "next/image";
 import { User, Calendar, Code2 } from "lucide-react";
 import PublicSnippetCard from "@/components/public/PublicSnippetCard";
 
@@ -61,10 +62,12 @@ export default async function UserProfilePage({ params }) {
       <div className="mb-8 rounded-2xl bg-card p-6 ring-1 ring-border/50 sm:p-8">
         <div className="flex items-center gap-4">
           {user.image ? (
-            <img
+            <Image
               src={user.image}
               alt=""
-              className="h-16 w-16 rounded-full ring-2 ring-border/50"
+              width={64}
+              height={64}
+              className="rounded-full ring-2 ring-border/50"
             />
           ) : (
             <div className="flex h-16 w-16 items-center justify-center rounded-full bg-accent/10 ring-2 ring-border/50">

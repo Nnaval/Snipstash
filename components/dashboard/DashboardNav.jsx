@@ -32,7 +32,7 @@ export default function DashboardNav({ session, signOutAction }) {
     <>
       <nav className="bg-background/60 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <Link href="/dashboard" className="flex items-center gap-2.5">
+          <Link href="/" className="flex items-center gap-2.5">
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent/10">
               <Code2 className="h-5 w-5 text-accent" />
             </div>

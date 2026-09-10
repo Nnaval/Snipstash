@@ -1,59 +1,46 @@
 "use client";
 
-import { useMemo, useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import CodeMirror from "@uiw/react-codemirror";
 import { EditorView } from "@codemirror/view";
-import { javascript } from "@codemirror/lang-javascript";
-import { python } from "@codemirror/lang-python";
-import { html } from "@codemirror/lang-html";
-import { css } from "@codemirror/lang-css";
-import { json } from "@codemirror/lang-json";
-import { markdown } from "@codemirror/lang-markdown";
-import { java } from "@codemirror/lang-java";
-import { cpp } from "@codemirror/lang-cpp";
-import { rust } from "@codemirror/lang-rust";
-import { go } from "@codemirror/lang-go";
-import { php } from "@codemirror/lang-php";
-import { sql } from "@codemirror/lang-sql";
-import { xml } from "@codemirror/lang-xml";
 
-function getLanguageExtension(language) {
+async function loadLanguageExtension(language) {
   switch (language) {
     case "javascript":
-      return javascript();
+      return (await import("@codemirror/lang-javascript")).javascript();
     case "typescript":
-      return javascript({ typescript: true });
+      return (await import("@codemirror/lang-javascript")).javascript({ typescript: true });
     case "jsx":
-      return javascript({ jsx: true });
+      return (await import("@codemirror/lang-javascript")).javascript({ jsx: true });
     case "tsx":
-      return javascript({ jsx: true, typescript: true });
+      return (await import("@codemirror/lang-javascript")).javascript({ jsx: true, typescript: true });
     case "python":
-      return python();
+      return (await import("@codemirror/lang-python")).python();
     case "html":
-      return html();
+      return (await import("@codemirror/lang-html")).html();
     case "css":
-      return css();
+      return (await import("@codemirror/lang-css")).css();
     case "json":
-      return json();
+      return (await import("@codemirror/lang-json")).json();
     case "markdown":
-      return markdown();
+      return (await import("@codemirror/lang-markdown")).markdown();
     case "java":
-      return java();
+      return (await import("@codemirror/lang-java")).java();
     case "cpp":
     case "c":
-      return cpp();
+      return (await import("@codemirror/lang-cpp")).cpp();
     case "rust":
-      return rust();
+      return (await import("@codemirror/lang-rust")).rust();
     case "go":
-      return go();
+      return (await import("@codemirror/lang-go")).go();
     case "php":
-      return php();
+      return (await import("@codemirror/lang-php")).php();
     case "sql":
-      return sql();
+      return (await import("@codemirror/lang-sql")).sql();
     case "xml":
-      return xml();
+      return (await import("@codemirror/lang-xml")).xml();
     default:
-      return [];
+      return null;
   }
 }
 
@@ -88,6 +75,7 @@ const customStyles = EditorView.theme({
 
 export default function CodeEditor({ value, onChange, language }) {
   const [height, setHeight] = useState("400px");
+  const [extensions, setExtensions] = useState([customStyles]);
 
   useEffect(() => {
     const mql = window.matchMedia("(max-width: 639px)");
@@ -99,14 +87,15 @@ export default function CodeEditor({ value, onChange, language }) {
     return () => mql.removeEventListener("change", handleChange);
   }, []);
 
-  const extensions = useMemo(
-    () => {
-      const ext = getLanguageExtension(language);
-      const langExts = Array.isArray(ext) ? ext : [ext];
-      return [...langExts, customStyles];
-    },
-    [language]
-  );
+  useEffect(() => {
+    let cancelled = false;
+    loadLanguageExtension(language).then((ext) => {
+      if (!cancelled) {
+        setExtensions(ext ? [ext, customStyles] : [customStyles]);
+      }
+    });
+    return () => { cancelled = true; };
+  }, [language]);
 
   return (
     <CodeMirror

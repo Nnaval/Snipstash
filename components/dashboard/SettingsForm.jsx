@@ -116,6 +116,17 @@ export default function SettingsForm({ initialName, initialEmail, hasPassword })
       </section>
 
       {/* Change Password Section — credentials users only */}
+      {!hasPassword && (
+        <section className="rounded-2xl border border-border/50 bg-surface p-6">
+          <div className="mb-2 flex items-center gap-2">
+            <Lock className="h-5 w-5 text-accent" />
+            <h2 className="text-lg font-semibold text-foreground">Password</h2>
+          </div>
+          <p className="text-sm text-muted-foreground">
+            Your account is linked to Google. Password management is handled through your Google account.
+          </p>
+        </section>
+      )}
       {hasPassword && (
         <section className="rounded-2xl border border-border/50 bg-surface p-6">
           <div className="mb-4 flex items-center gap-2">

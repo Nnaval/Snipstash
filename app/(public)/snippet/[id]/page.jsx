@@ -3,6 +3,7 @@ import { auth } from "@/lib/auth";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Calendar, Clock, User } from "lucide-react";
+import Image from "next/image";
 import { LANGUAGES } from "@/lib/languages";
 import CodeBlock from "@/components/snippet/CodeBlock";
 import CopyButton from "@/components/snippet/CopyButton";
@@ -105,10 +106,12 @@ export default async function PublicSnippetPage({ params }) {
             className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
           >
             {snippet.user.image ? (
-              <img
+              <Image
                 src={snippet.user.image}
                 alt=""
-                className="h-5 w-5 rounded-full"
+                width={20}
+                height={20}
+                className="rounded-full"
               />
             ) : (
               <User className="h-4 w-4" />

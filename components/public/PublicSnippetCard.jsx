@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { User } from "lucide-react";
 import { LANGUAGES } from "@/lib/languages";
 
@@ -45,10 +46,12 @@ export default function PublicSnippetCard({ snippet }) {
       <div className="mt-auto flex flex-col gap-2">
         <div className="flex items-center gap-1.5">
           {snippet.user.image ? (
-            <img
+            <Image
               src={snippet.user.image}
               alt=""
-              className="h-4 w-4 rounded-full"
+              width={16}
+              height={16}
+              className="rounded-full"
             />
           ) : (
             <User className="h-3.5 w-3.5 text-muted-foreground" />
