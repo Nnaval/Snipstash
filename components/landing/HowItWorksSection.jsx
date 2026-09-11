@@ -347,7 +347,7 @@ function StepCard({ item }) {
         <h3 className="mt-2 text-xl font-semibold text-foreground">
           {item.title}
         </h3>
-        <p className="mx-auto mt-2 max-w-xs text-sm leading-6 text-muted-foreground">
+        <p className="mx-auto mt-2 max-w-xs text-base leading-7 text-muted-foreground">
           {item.description}
         </p>
       </div>
@@ -361,7 +361,7 @@ export function HowItWorksSection() {
   return (
     <section
       id="how-it-works"
-      className="relative px-4 py-20 sm:px-6 sm:py-28 lg:px-8"
+      className="relative px-4 py-20 sm:px-6 sm:py-28"
     >
       {/* Subtle background gradient */}
       <div className="pointer-events-none absolute inset-0 -z-10">

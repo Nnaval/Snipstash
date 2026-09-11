@@ -29,13 +29,13 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center px-4">
+    <div className="flex min-h-screen items-center justify-center px-4 py-12">
       {/* Background glow */}
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
         <div className="animate-pulse-glow absolute left-1/2 top-1/3 h-[400px] w-[400px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/10 blur-[100px]" />
       </div>
 
-      <div className="w-full max-w-md">
+      <div className="w-full max-w-md sm:max-w-lg">
         {/* Logo */}
         <div className="mb-8 text-center">
           <Link href="/" className="inline-flex items-center gap-2.5">
@@ -44,25 +44,25 @@ export default function RegisterPage() {
             </div>
             <span className="text-2xl font-bold text-foreground">SnipStash</span>
           </Link>
-          <h1 className="mt-6 text-2xl font-bold text-foreground">
+          <h1 className="mt-6 text-3xl font-bold text-foreground">
             Create your account
           </h1>
-          <p className="mt-2 text-sm text-muted-foreground">
+          <p className="mt-2 text-base text-muted-foreground">
             Start organizing your code snippets today
           </p>
         </div>
 
         {/* Form card */}
-        <div className="rounded-2xl bg-card p-8 ring-1 ring-border/50 shadow-xl shadow-black/5">
+        <div className="rounded-2xl bg-card p-8 sm:p-10 ring-1 ring-border/50 shadow-xl shadow-black/5">
           <form onSubmit={handleSubmit} className="space-y-5">
             {error && (
-              <div className="rounded-lg bg-red-500/10 px-4 py-3 text-sm text-red-500 ring-1 ring-red-500/20">
+              <div className="rounded-lg bg-red-500/10 px-4 py-3 text-base text-red-500 ring-1 ring-red-500/20">
                 {error}
               </div>
             )}
 
             <div>
-              <label htmlFor="name" className="block text-sm font-medium text-foreground">
+              <label htmlFor="name" className="block text-base font-medium text-foreground">
                 Name
               </label>
               <input
@@ -70,13 +70,13 @@ export default function RegisterPage() {
                 name="name"
                 type="text"
                 required
-                className="mt-1.5 block w-full rounded-xl bg-muted px-4 py-3 text-sm text-foreground placeholder-muted-foreground outline-none ring-1 ring-border/50 transition-all focus:ring-2 focus:ring-accent"
+                className="mt-2 block w-full rounded-xl bg-muted px-4 py-3.5 text-base text-foreground placeholder-muted-foreground outline-none ring-1 ring-border/50 transition-all focus:ring-2 focus:ring-accent"
                 placeholder="Your name"
               />
             </div>
 
             <div>
-              <label htmlFor="email" className="block text-sm font-medium text-foreground">
+              <label htmlFor="email" className="block text-base font-medium text-foreground">
                 Email
               </label>
               <input
@@ -84,31 +84,31 @@ export default function RegisterPage() {
                 name="email"
                 type="email"
                 required
-                className="mt-1.5 block w-full rounded-xl bg-muted px-4 py-3 text-sm text-foreground placeholder-muted-foreground outline-none ring-1 ring-border/50 transition-all focus:ring-2 focus:ring-accent"
+                className="mt-2 block w-full rounded-xl bg-muted px-4 py-3.5 text-base text-foreground placeholder-muted-foreground outline-none ring-1 ring-border/50 transition-all focus:ring-2 focus:ring-accent"
                 placeholder="you@example.com"
               />
             </div>
 
             <div>
-              <label htmlFor="password" className="block text-sm font-medium text-foreground">
+              <label htmlFor="password" className="block text-base font-medium text-foreground">
                 Password
               </label>
-              <div className="relative mt-1.5">
+              <div className="relative mt-2">
                 <input
                   id="password"
                   name="password"
                   type={showPassword ? "text" : "password"}
                   required
                   minLength={6}
-                  className="block w-full rounded-xl bg-muted px-4 py-3 pr-11 text-sm text-foreground placeholder-muted-foreground outline-none ring-1 ring-border/50 transition-all focus:ring-2 focus:ring-accent"
+                  className="block w-full rounded-xl bg-muted px-4 py-3.5 pr-12 text-base text-foreground placeholder-muted-foreground outline-none ring-1 ring-border/50 transition-all focus:ring-2 focus:ring-accent"
                   placeholder="At least 6 characters"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors hover:text-foreground"
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors hover:text-foreground"
                 >
-                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                  {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
                 </button>
               </div>
             </div>
@@ -116,11 +116,11 @@ export default function RegisterPage() {
             <button
               type="submit"
               disabled={loading}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-4 py-3 text-sm font-semibold text-accent-foreground shadow-lg shadow-accent/25 transition-all duration-300 hover:bg-accent-hover hover:shadow-accent/30 hover:-translate-y-0.5 disabled:opacity-50 disabled:pointer-events-none"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-4 py-3.5 text-base font-semibold text-accent-foreground shadow-lg shadow-accent/25 transition-all duration-300 hover:bg-accent-hover hover:shadow-accent/30 hover:-translate-y-0.5 disabled:opacity-50 disabled:pointer-events-none"
             >
               {loading ? (
                 <>
-                  <Loader2 className="h-4 w-4 animate-spin" />
+                  <Loader2 className="h-5 w-5 animate-spin" />
                   Creating account...
                 </>
               ) : (
@@ -132,7 +132,7 @@ export default function RegisterPage() {
           {/* Divider */}
           <div className="my-6 flex items-center gap-3">
             <div className="h-px flex-1 bg-border" />
-            <span className="text-xs text-muted-foreground">or continue with</span>
+            <span className="text-sm text-muted-foreground">or continue with</span>
             <div className="h-px flex-1 bg-border" />
           </div>
 
@@ -140,7 +140,7 @@ export default function RegisterPage() {
           <form action={googleSignIn}>
             <button
               type="submit"
-              className="flex w-full items-center justify-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-foreground ring-1 ring-border/50 transition-all duration-200 hover:bg-muted"
+              className="flex w-full items-center justify-center gap-3 rounded-xl px-4 py-3.5 text-base font-medium text-foreground ring-1 ring-border/50 transition-all duration-200 hover:bg-muted"
             >
               <svg className="h-5 w-5" viewBox="0 0 24 24">
                 <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4" />
@@ -154,7 +154,7 @@ export default function RegisterPage() {
         </div>
 
         {/* Login link */}
-        <p className="mt-6 text-center text-sm text-muted-foreground">
+        <p className="mt-6 text-center text-base text-muted-foreground">
           Already have an account?{" "}
           <a href="/login" className="font-medium text-accent transition-colors hover:text-accent-hover">
             Sign in

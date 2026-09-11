@@ -22,10 +22,10 @@ export default async function NewSnippetPage() {
   return (
     <>
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-foreground">
+        <h1 className="text-3xl font-bold text-foreground">
           Create New Snippet
         </h1>
-        <p className="mt-1 text-sm text-muted-foreground">
+        <p className="mt-1 text-base text-muted-foreground">
           Save a code snippet to your library.
         </p>
       </div>

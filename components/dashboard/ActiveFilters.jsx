@@ -46,15 +46,15 @@ export default function ActiveFilters({ collections }) {
         <button
           key={filter.key}
           onClick={() => removeFilter(filter.key)}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-accent/10 px-3 py-1 text-xs font-medium text-accent transition-colors hover:bg-accent/20"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-accent/10 px-3 py-1.5 text-sm font-medium text-accent transition-colors hover:bg-accent/20"
         >
           {filter.label}
-          <X className="h-3 w-3" />
+          <X className="h-3.5 w-3.5" />
         </button>
       ))}
       <button
         onClick={clearAll}
-        className="text-xs text-muted-foreground transition-colors hover:text-foreground"
+        className="text-sm text-muted-foreground transition-colors hover:text-foreground"
       >
         Clear all
       </button>

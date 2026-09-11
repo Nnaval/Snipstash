@@ -16,7 +16,7 @@ export default async function DashboardLayout({ children }) {
   return (
     <div className="min-h-screen">
       <DashboardNav session={session} signOutAction={signOutAction} />
-      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <main className="px-6 py-8 sm:px-10 lg:px-16">
         {children}
       </main>
     </div>

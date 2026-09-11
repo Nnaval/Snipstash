@@ -1,13 +1,12 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
 import { useInView } from "@/hooks/useInView";
 
-export function CTASection() {
+export function CTASection({ isLoggedIn }) {
   const [ref, inView] = useInView({ threshold: 0.3 });
 
   return (
-    <section className="px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
+    <section className="px-4 py-20 sm:px-6 sm:py-28">
       <div
         ref={ref}
         className="relative mx-auto max-w-4xl overflow-hidden rounded-3xl bg-gradient-to-br from-accent/10 via-purple-500/10 to-accent/10 p-12 text-center ring-1 ring-accent/20 sm:p-16"
@@ -53,11 +52,10 @@ export function CTASection() {
           }}
         >
           <a
-            href="/register"
+            href={isLoggedIn ? "/dashboard" : "/register"}
             className="group inline-flex items-center gap-2 rounded-xl bg-accent px-8 py-4 text-sm font-semibold text-accent-foreground shadow-lg shadow-accent/25 transition-all duration-300 hover:bg-accent-hover hover:shadow-xl hover:shadow-accent/30 hover:-translate-y-0.5"
           >
-            Get Started Free
-            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+            {isLoggedIn ? "Go to Dashboard" : "Get Started Free"}
           </a>
         </div>
       </div>

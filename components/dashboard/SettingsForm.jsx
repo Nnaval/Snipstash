@@ -64,7 +64,7 @@ export default function SettingsForm({ initialName, initialEmail, hasPassword })
   }
 
   const inputClass =
-    "w-full rounded-xl bg-muted px-4 py-2.5 text-sm text-foreground ring-1 ring-border/50 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-accent";
+    "w-full rounded-xl bg-muted px-4 py-3 text-base text-foreground ring-1 ring-border/50 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-accent";
 
   return (
     <div className="space-y-8">
@@ -72,11 +72,11 @@ export default function SettingsForm({ initialName, initialEmail, hasPassword })
       <section className="rounded-2xl border border-border/50 bg-surface p-6">
         <div className="mb-4 flex items-center gap-2">
           <User className="h-5 w-5 text-accent" />
-          <h2 className="text-lg font-semibold text-foreground">Profile</h2>
+          <h2 className="text-xl font-semibold text-foreground">Profile</h2>
         </div>
         <form onSubmit={handleProfileSubmit} className="space-y-4">
           <div>
-            <label htmlFor="name" className="mb-1 block text-sm font-medium text-muted-foreground">
+            <label htmlFor="name" className="mb-1.5 block text-base font-medium text-muted-foreground">
               Name
             </label>
             <input
@@ -88,7 +88,7 @@ export default function SettingsForm({ initialName, initialEmail, hasPassword })
             />
           </div>
           <div>
-            <label htmlFor="email" className="mb-1 block text-sm font-medium text-muted-foreground">
+            <label htmlFor="email" className="mb-1.5 block text-base font-medium text-muted-foreground">
               Email
             </label>
             <input
@@ -101,14 +101,14 @@ export default function SettingsForm({ initialName, initialEmail, hasPassword })
             />
           </div>
           {profileMsg && (
-            <p className={`text-sm ${profileMsg.type === "error" ? "text-red-400" : "text-green-400"}`}>
+            <p className={`text-base ${profileMsg.type === "error" ? "text-red-400" : "text-green-400"}`}>
               {profileMsg.text}
             </p>
           )}
           <button
             type="submit"
             disabled={profileLoading}
-            className="rounded-xl bg-accent px-5 py-2.5 text-sm font-medium text-accent-foreground transition-all duration-200 hover:bg-accent-hover disabled:opacity-50"
+            className="rounded-xl bg-accent px-6 py-3 text-base font-medium text-accent-foreground transition-all duration-200 hover:bg-accent-hover disabled:opacity-50"
           >
             {profileLoading ? "Saving..." : "Save Changes"}
           </button>
@@ -120,9 +120,9 @@ export default function SettingsForm({ initialName, initialEmail, hasPassword })
         <section className="rounded-2xl border border-border/50 bg-surface p-6">
           <div className="mb-2 flex items-center gap-2">
             <Lock className="h-5 w-5 text-accent" />
-            <h2 className="text-lg font-semibold text-foreground">Password</h2>
+            <h2 className="text-xl font-semibold text-foreground">Password</h2>
           </div>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-base text-muted-foreground">
             Your account is linked to Google. Password management is handled through your Google account.
           </p>
         </section>
@@ -131,11 +131,11 @@ export default function SettingsForm({ initialName, initialEmail, hasPassword })
         <section className="rounded-2xl border border-border/50 bg-surface p-6">
           <div className="mb-4 flex items-center gap-2">
             <Lock className="h-5 w-5 text-accent" />
-            <h2 className="text-lg font-semibold text-foreground">Change Password</h2>
+            <h2 className="text-xl font-semibold text-foreground">Change Password</h2>
           </div>
           <form onSubmit={handlePasswordSubmit} className="space-y-4">
             <div>
-              <label htmlFor="currentPassword" className="mb-1 block text-sm font-medium text-muted-foreground">
+              <label htmlFor="currentPassword" className="mb-1.5 block text-base font-medium text-muted-foreground">
                 Current Password
               </label>
               <input
@@ -147,7 +147,7 @@ export default function SettingsForm({ initialName, initialEmail, hasPassword })
               />
             </div>
             <div>
-              <label htmlFor="newPassword" className="mb-1 block text-sm font-medium text-muted-foreground">
+              <label htmlFor="newPassword" className="mb-1.5 block text-base font-medium text-muted-foreground">
                 New Password
               </label>
               <input
@@ -160,7 +160,7 @@ export default function SettingsForm({ initialName, initialEmail, hasPassword })
               />
             </div>
             <div>
-              <label htmlFor="confirmPassword" className="mb-1 block text-sm font-medium text-muted-foreground">
+              <label htmlFor="confirmPassword" className="mb-1.5 block text-base font-medium text-muted-foreground">
                 Confirm New Password
               </label>
               <input
@@ -173,14 +173,14 @@ export default function SettingsForm({ initialName, initialEmail, hasPassword })
               />
             </div>
             {passwordMsg && (
-              <p className={`text-sm ${passwordMsg.type === "error" ? "text-red-400" : "text-green-400"}`}>
+              <p className={`text-base ${passwordMsg.type === "error" ? "text-red-400" : "text-green-400"}`}>
                 {passwordMsg.text}
               </p>
             )}
             <button
               type="submit"
               disabled={passwordLoading}
-              className="rounded-xl bg-accent px-5 py-2.5 text-sm font-medium text-accent-foreground transition-all duration-200 hover:bg-accent-hover disabled:opacity-50"
+              className="rounded-xl bg-accent px-6 py-3 text-base font-medium text-accent-foreground transition-all duration-200 hover:bg-accent-hover disabled:opacity-50"
             >
               {passwordLoading ? "Changing..." : "Change Password"}
             </button>
@@ -192,16 +192,16 @@ export default function SettingsForm({ initialName, initialEmail, hasPassword })
       <section className="rounded-2xl border border-red-500/30 bg-surface p-6">
         <div className="mb-4 flex items-center gap-2">
           <AlertTriangle className="h-5 w-5 text-red-400" />
-          <h2 className="text-lg font-semibold text-red-400">Danger Zone</h2>
+          <h2 className="text-xl font-semibold text-red-400">Danger Zone</h2>
         </div>
-        <p className="mb-4 text-sm text-muted-foreground">
+        <p className="mb-4 text-base text-muted-foreground">
           Permanently delete your account and all associated data. This action cannot be undone.
         </p>
         <button
           type="button"
           onClick={handleDelete}
           disabled={deleting}
-          className={`rounded-xl px-5 py-2.5 text-sm font-medium transition-all duration-200 disabled:opacity-50 ${
+          className={`rounded-xl px-6 py-3 text-base font-medium transition-all duration-200 disabled:opacity-50 ${
             confirmDelete
               ? "bg-red-500 text-white hover:bg-red-600"
               : "bg-red-500/10 text-red-400 hover:bg-red-500/20"

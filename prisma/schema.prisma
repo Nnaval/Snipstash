@@ -66,6 +66,7 @@ model Snippet {
   code         String
   language     String
   isPublic     Boolean      @default(false)
+  shareToken   String       @unique @default(cuid())
   userId       String
   collectionId String?
   createdAt    DateTime     @default(now())
@@ -74,8 +75,10 @@ model Snippet {
   collection   Collection?  @relation(fields: [collectionId], references: [id], onDelete: SetNull)
   tags         SnippetTag[]
 
-  @@index([userId])
+  @@index([userId, createdAt(sort: Desc)])
   @@index([collectionId])
+  @@index([isPublic, createdAt(sort: Desc)])
+  @@index([language])
 }
 
 model Tag {

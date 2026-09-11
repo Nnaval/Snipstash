@@ -121,7 +121,7 @@ export default async function SnippetViewPage({ params }) {
               Code
             </span>
             <div className="flex items-center gap-1">
-              {snippet.isPublic && <ShareButton snippetId={snippet.id} />}
+              <ShareButton shareToken={snippet.shareToken} />
               <CopyButton code={snippet.code} />
             </div>
           </div>

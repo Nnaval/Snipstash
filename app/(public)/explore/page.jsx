@@ -1,4 +1,5 @@
 import { db } from "@/lib/db";
+import { unstable_cache } from "next/cache";
 import { Compass } from "lucide-react";
 import Link from "next/link";
 import PublicSnippetCard from "@/components/public/PublicSnippetCard";
@@ -7,7 +8,7 @@ import ExploreSearchBar from "@/components/public/ExploreSearchBar";
 const PAGE_SIZE = 20;
 
 export const metadata = {
-  title: "Explore Snippets - SnipStash",
+  title: "Discover Snippets - SnipStash",
   description: "Browse and discover public code snippets shared by the SnipStash community.",
 };
 
@@ -43,16 +44,21 @@ export default async function ExplorePage({ searchParams }) {
       orderBy = { createdAt: "desc" };
   }
 
-  const snippets = await db.snippet.findMany({
-    where,
-    include: {
-      user: { select: { id: true, name: true, image: true } },
-      tags: { include: { tag: true } },
-    },
-    orderBy,
-    take: PAGE_SIZE + 1,
-    ...(cursor ? { skip: 1, cursor: { id: cursor } } : {}),
-  });
+  const snippets = await unstable_cache(
+    () =>
+      db.snippet.findMany({
+        where,
+        include: {
+          user: { select: { id: true, name: true, image: true } },
+          tags: { include: { tag: true } },
+        },
+        orderBy,
+        take: PAGE_SIZE + 1,
+        ...(cursor ? { skip: 1, cursor: { id: cursor } } : {}),
+      }),
+    ["explore", q || "", language || "", sort || "newest", cursor || ""],
+    { revalidate: 30, tags: ["public-snippets"] }
+  )();
 
   const hasMore = snippets.length > PAGE_SIZE;
   const displaySnippets = hasMore ? snippets.slice(0, PAGE_SIZE) : snippets;
@@ -70,23 +76,20 @@ export default async function ExplorePage({ searchParams }) {
 
   return (
     <>
-      <div className="mb-8">
-        <div className="flex items-center gap-3 mb-2">
-          <Compass className="h-7 w-7 text-accent" />
-          <h1 className="text-3xl font-bold text-foreground">Explore</h1>
-        </div>
-        <p className="text-muted-foreground">
-          Discover code snippets shared by the community.
+      <div className="mb-5 sm:mb-8">
+        <h1 className="mb-2 text-2xl sm:text-3xl font-bold text-foreground">Discover</h1>
+        <p className="text-sm sm:text-base text-muted-foreground">
+          Browse code snippets shared by the community.
         </p>
       </div>
 
-      <div className="mb-6">
+      <div className="mb-12 sm:mb-14">
         <ExploreSearchBar />
       </div>
 
       {displaySnippets.length > 0 ? (
         <>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-3 sm:gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {displaySnippets.map((snippet) => (
               <PublicSnippetCard key={snippet.id} snippet={snippet} />
             ))}

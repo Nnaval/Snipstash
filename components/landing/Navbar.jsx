@@ -27,18 +27,27 @@ export function Navbar({ isLoggedIn, signOutAction }) {
   const navLinks = [
     { label: "Features", href: "#features" },
     { label: "How It Works", href: "#how-it-works" },
-    { label: "Explore", href: "/explore" },
+    { label: "Discover", href: "/explore" },
   ];
+
+  const mobileNavLinks = isLoggedIn
+    ? [
+        { label: "Dashboard", href: "/dashboard" },
+        { label: "Features", href: "#features" },
+        { label: "How It Works", href: "#how-it-works" },
+        { label: "Discover", href: "/explore" },
+      ]
+    : navLinks;
 
   return (
     <>
       <nav className="sticky top-0 z-50 bg-background/60 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <a href="/" className="group flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent/10 transition-all duration-300 group-hover:bg-accent/20 group-hover:scale-110">
-              <Code2 className="h-5 w-5 text-accent" />
+        <div className="flex h-20 items-center justify-between px-6 sm:px-10 lg:px-16">
+          <a href="/" className="group flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent/10 transition-all duration-300 group-hover:bg-accent/20 group-hover:scale-110">
+              <Code2 className="h-6 w-6 text-accent" />
             </div>
-            <span className="text-xl font-bold text-foreground">SnipStash</span>
+            <span className="text-2xl font-bold text-foreground">SnipStash</span>
           </a>
 
           {/* Desktop nav */}
@@ -47,7 +56,7 @@ export function Navbar({ isLoggedIn, signOutAction }) {
               <a
                 key={link.href}
                 href={link.href}
-                className="relative text-sm font-medium text-muted-foreground transition-colors duration-200 hover:text-foreground after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-0 after:bg-accent after:transition-all after:duration-300 hover:after:w-full"
+                className="relative text-base font-medium text-muted-foreground transition-colors duration-200 hover:text-foreground after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-0 after:bg-accent after:transition-all after:duration-300 hover:after:w-full"
               >
                 {link.label}
               </a>
@@ -167,7 +176,7 @@ export function Navbar({ isLoggedIn, signOutAction }) {
 
           {/* Panel links */}
           <div className="px-3 py-4 space-y-1">
-            {navLinks.map((link, i) => (
+            {mobileNavLinks.map((link, i) => (
               <a
                 key={link.href}
                 href={link.href}
@@ -204,13 +213,6 @@ export function Navbar({ isLoggedIn, signOutAction }) {
           >
             {isLoggedIn ? (
               <>
-                <a
-                  href="/dashboard"
-                  onClick={close}
-                  className="block rounded-lg bg-accent px-4 py-3 text-center text-sm font-semibold text-accent-foreground shadow-lg shadow-accent/25 transition-all duration-200 hover:bg-accent-hover"
-                >
-                  Dashboard
-                </a>
                 <form action={signOutAction}>
                   <button
                     type="submit"

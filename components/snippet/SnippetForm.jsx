@@ -15,12 +15,8 @@ export default function SnippetForm({ initialData, collections = [] }) {
   const [code, setCode] = useState(initialData?.code || "");
   const [language, setLanguage] = useState(initialData?.language || "javascript");
   const [isPublic, setIsPublic] = useState(initialData?.isPublic || false);
-  const [collectionId, setCollectionId] = useState(
-    initialData?.collectionId || ""
-  );
-  const [tags, setTags] = useState(
-    initialData?.tags?.map((st) => st.tag.name) || []
-  );
+  const [collectionId, setCollectionId] = useState(initialData?.collectionId || "");
+  const [tags, setTags] = useState(initialData?.tags?.map((st) => st.tag.name) || []);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -56,16 +52,13 @@ export default function SnippetForm({ initialData, collections = [] }) {
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       {error && (
-        <div className="rounded-xl bg-red-500/10 px-4 py-3 text-sm text-red-400 ring-1 ring-red-500/20">
+        <div className="rounded-xl bg-red-500/10 px-4 py-3 text-base text-red-400 ring-1 ring-red-500/20">
           {error}
         </div>
       )}
 
       <div>
-        <label
-          htmlFor="title"
-          className="mb-2 block text-sm font-semibold text-foreground"
-        >
+        <label htmlFor="title" className="mb-2 block text-base font-semibold text-foreground">
           Title
         </label>
         <input
@@ -76,17 +69,14 @@ export default function SnippetForm({ initialData, collections = [] }) {
           placeholder="e.g. React useDebounce Hook"
           required
           maxLength={100}
-          className="w-full rounded-xl bg-muted px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground ring-1 ring-border/50 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-accent"
+          className="w-full rounded-xl bg-muted px-4 py-3 text-base text-foreground placeholder:text-muted-foreground ring-1 ring-border/50 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-accent"
         />
       </div>
 
       <div>
-        <label
-          htmlFor="description"
-          className="mb-2 block text-sm font-semibold text-foreground"
-        >
+        <label htmlFor="description" className="mb-2 block text-base font-semibold text-foreground">
           Description{" "}
-          <span className="text-muted-foreground">(optional)</span>
+          <span className="font-normal text-muted-foreground">(optional)</span>
         </label>
         <textarea
           id="description"
@@ -94,53 +84,79 @@ export default function SnippetForm({ initialData, collections = [] }) {
           onChange={(e) => setDescription(e.target.value)}
           placeholder="What does this snippet do?"
           rows={2}
-          className="w-full resize-none rounded-xl bg-muted px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground ring-1 ring-border/50 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-accent"
+          className="w-full resize-none rounded-xl bg-muted px-4 py-3 text-base text-foreground placeholder:text-muted-foreground ring-1 ring-border/50 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-accent"
         />
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label className="mb-2 block text-sm font-semibold text-foreground">
+          <label className="mb-2 block text-base font-semibold text-foreground">
             Language
           </label>
           <LanguageSelect value={language} onChange={setLanguage} />
-          <p className="mt-1.5 text-xs text-muted-foreground">
+          <p className="mt-1.5 text-sm text-muted-foreground">
             19 languages available — scroll to see more
           </p>
         </div>
         <div>
-          <label className="mb-2 block text-sm font-semibold text-foreground">
+          <label className="mb-2 block text-base font-semibold text-foreground">
             Visibility
           </label>
-          <button
-            type="button"
-            onClick={() => setIsPublic(!isPublic)}
-            className={`w-full rounded-xl px-4 py-3 text-sm font-medium ring-1 ring-border/50 transition-all duration-200 ${
-              isPublic
-                ? "bg-emerald-500/10 text-emerald-400 ring-emerald-500/30"
-                : "bg-muted text-muted-foreground"
-            }`}
-          >
-            {isPublic ? "Public" : "Private"}
-          </button>
-          <p className="mt-1.5 text-xs text-muted-foreground">
-            {isPublic
-              ? "Anyone can view this snippet"
-              : "Only you can see this snippet"}
-          </p>
+          <div className="flex gap-3">
+            <label
+              className={`flex flex-1 cursor-pointer items-start gap-3 rounded-xl px-4 py-3 ring-1 transition-all duration-200 ${
+                !isPublic
+                  ? "bg-accent/10 ring-accent/40"
+                  : "bg-muted ring-border/50 hover:ring-border"
+              }`}
+            >
+              <input
+                type="radio"
+                name="visibility"
+                value="private"
+                checked={!isPublic}
+                onChange={() => setIsPublic(false)}
+                className="mt-0.5 accent-current"
+              />
+              <div>
+                <div className="text-base font-medium text-foreground">Private</div>
+                <div className="text-sm text-muted-foreground">Only you</div>
+              </div>
+            </label>
+            <label
+              className={`flex flex-1 cursor-pointer items-start gap-3 rounded-xl px-4 py-3 ring-1 transition-all duration-200 ${
+                isPublic
+                  ? "bg-emerald-500/10 ring-emerald-500/30"
+                  : "bg-muted ring-border/50 hover:ring-border"
+              }`}
+            >
+              <input
+                type="radio"
+                name="visibility"
+                value="public"
+                checked={isPublic}
+                onChange={() => setIsPublic(true)}
+                className="mt-0.5 accent-current"
+              />
+              <div>
+                <div className="text-base font-medium text-foreground">Public</div>
+                <div className="text-sm text-muted-foreground">Anyone can view</div>
+              </div>
+            </label>
+          </div>
         </div>
       </div>
 
       {collections.length > 0 && (
         <div>
-          <label className="mb-2 block text-sm font-semibold text-foreground">
+          <label className="mb-2 block text-base font-semibold text-foreground">
             Collection{" "}
-            <span className="text-muted-foreground">(optional)</span>
+            <span className="font-normal text-muted-foreground">(optional)</span>
           </label>
           <select
             value={collectionId}
             onChange={(e) => setCollectionId(e.target.value)}
-            className="w-full rounded-xl bg-muted px-4 py-3 text-sm text-foreground ring-1 ring-border/50 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-accent"
+            className="w-full rounded-xl bg-muted px-4 py-3 text-base text-foreground ring-1 ring-border/50 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-accent"
           >
             <option value="">No collection</option>
             {collections.map((col) => (
@@ -153,16 +169,16 @@ export default function SnippetForm({ initialData, collections = [] }) {
       )}
 
       <div>
-        <label className="mb-2 block text-sm font-semibold text-foreground">
+        <label className="mb-2 block text-base font-semibold text-foreground">
           Code
         </label>
         <CodeEditor value={code} onChange={setCode} language={language} />
       </div>
 
       <div>
-        <label className="mb-2 block text-sm font-semibold text-foreground">
+        <label className="mb-2 block text-base font-semibold text-foreground">
           Tags{" "}
-          <span className="text-muted-foreground">(press Enter to add)</span>
+          <span className="font-normal text-muted-foreground">(press Enter to add)</span>
         </label>
         <TagInput tags={tags} onChange={setTags} />
       </div>
@@ -171,12 +187,12 @@ export default function SnippetForm({ initialData, collections = [] }) {
         <button
           type="submit"
           disabled={loading || !title.trim() || !code.trim()}
-          className="flex items-center gap-2 rounded-lg bg-accent px-6 py-2.5 text-sm font-medium text-accent-foreground transition-all duration-200 hover:bg-accent-hover disabled:opacity-50 disabled:cursor-not-allowed"
+          className="flex items-center gap-2 rounded-lg bg-accent px-6 py-3 text-base font-medium text-accent-foreground transition-all duration-200 hover:bg-accent-hover disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {loading ? (
-            <Loader2 className="h-4 w-4 animate-spin" />
+            <Loader2 className="h-5 w-5 animate-spin" />
           ) : (
-            <Save className="h-4 w-4" />
+            <Save className="h-5 w-5" />
           )}
           {isEditing ? "Save Changes" : "Create Snippet"}
         </button>

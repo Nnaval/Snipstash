@@ -23,20 +23,27 @@ export default function DashboardNav({ session, signOutAction }) {
   const close = useCallback(() => setMobileOpen(false), []);
 
   const navLinks = [
-    { href: "/explore", label: "Explore", icon: Compass },
+    { href: "/explore", label: "Discover", icon: Compass },
     { href: "/dashboard/collections", label: "Collections", icon: FolderOpen },
     { href: "/dashboard/settings", label: "Settings", icon: Settings },
+  ];
+
+  const mobileLinks = [
+    { href: "/explore", label: "Discover", icon: Compass },
+    { href: "/dashboard/collections", label: "Collections", icon: FolderOpen },
+    { href: "/dashboard/settings", label: "Settings", icon: Settings },
+    { href: "/dashboard/new", label: "New Snippet", icon: Plus },
   ];
 
   return (
     <>
       <nav className="bg-background/60 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <Link href="/" className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent/10">
-              <Code2 className="h-5 w-5 text-accent" />
+        <div className="flex h-16 items-center justify-between px-4 sm:px-6">
+          <Link href="/" className="flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent/10">
+              <Code2 className="h-6 w-6 text-accent" />
             </div>
-            <span className="text-xl font-bold text-foreground">SnipStash</span>
+            <span className="text-2xl font-bold text-foreground">SnipStash</span>
           </Link>
 
           {/* Desktop nav */}
@@ -45,7 +52,7 @@ export default function DashboardNav({ session, signOutAction }) {
               <Link
                 key={link.href}
                 href={link.href}
-                className="flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-muted-foreground transition-all duration-200 hover:bg-muted hover:text-foreground"
+                className="flex items-center gap-2 rounded-lg px-4 py-2 text-base font-medium text-muted-foreground transition-all duration-200 hover:bg-muted hover:text-foreground"
               >
                 <link.icon className="h-4 w-4" />
                 {link.label}
@@ -53,7 +60,7 @@ export default function DashboardNav({ session, signOutAction }) {
             ))}
             <Link
               href="/dashboard/new"
-              className="flex items-center gap-2 rounded-lg bg-accent px-4 py-2 text-sm font-medium text-accent-foreground transition-all duration-200 hover:bg-accent-hover"
+              className="flex items-center gap-2 rounded-lg bg-accent px-4 py-2 text-base font-medium text-accent-foreground transition-all duration-200 hover:bg-accent-hover"
             >
               <Plus className="h-4 w-4" />
               New Snippet
@@ -62,7 +69,7 @@ export default function DashboardNav({ session, signOutAction }) {
             <form action={signOutAction}>
               <button
                 type="submit"
-                className="flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-muted-foreground transition-all duration-200 hover:bg-muted hover:text-foreground"
+                className="flex items-center gap-2 rounded-lg px-4 py-2 text-base font-medium text-muted-foreground transition-all duration-200 hover:bg-muted hover:text-foreground"
               >
                 <LogOut className="h-4 w-4" />
                 Sign Out
@@ -103,11 +110,11 @@ export default function DashboardNav({ session, signOutAction }) {
         >
           {/* Panel header */}
           <div className="flex h-16 items-center justify-between px-5">
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-accent/10">
-                <Code2 className="h-4 w-4 text-accent" />
+            <div className="flex items-center gap-3">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent/10">
+                <Code2 className="h-5 w-5 text-accent" />
               </div>
-              <span className="text-sm font-bold text-foreground">SnipStash</span>
+              <span className="text-lg font-bold text-foreground">SnipStash</span>
             </div>
             <button
               onClick={close}
@@ -129,7 +136,7 @@ export default function DashboardNav({ session, signOutAction }) {
 
           {/* Panel links */}
           <div className="px-3 py-4 space-y-1">
-            {navLinks.map((link, i) => (
+            {mobileLinks.map((link, i) => (
               <Link
                 key={link.href}
                 href={link.href}
@@ -152,27 +159,19 @@ export default function DashboardNav({ session, signOutAction }) {
             className="h-px bg-border mx-4 transition-transform duration-300 ease-out origin-left"
             style={{
               transform: showItems ? "scaleX(1)" : "scaleX(0)",
-              transitionDelay: "200ms",
+              transitionDelay: "350ms",
             }}
           />
 
-          {/* Panel actions */}
+          {/* Sign out */}
           <div
-            className="space-y-2 px-3 py-4"
+            className="px-3 py-4"
             style={{
               opacity: showItems ? 1 : 0,
               transform: showItems ? "translateX(0)" : "translateX(20px)",
-              transition: "opacity 0.35s ease-out 260ms, transform 0.35s ease-out 260ms",
+              transition: "opacity 0.35s ease-out 380ms, transform 0.35s ease-out 380ms",
             }}
           >
-            <Link
-              href="/dashboard/new"
-              onClick={close}
-              className="flex items-center justify-center gap-2 rounded-lg bg-accent px-4 py-3 text-sm font-semibold text-accent-foreground shadow-lg shadow-accent/25 transition-all duration-200 hover:bg-accent-hover"
-            >
-              <Plus className="h-4 w-4" />
-              New Snippet
-            </Link>
             <form action={signOutAction}>
               <button
                 type="submit"

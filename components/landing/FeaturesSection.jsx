@@ -87,7 +87,7 @@ function FeatureCard({ feature }) {
       <h3 className="relative mt-4 text-lg font-semibold text-card-foreground">
         {feature.title}
       </h3>
-      <p className="relative mt-2 text-sm leading-6 text-muted-foreground">
+      <p className="relative mt-2 text-base leading-7 text-muted-foreground">
         {feature.description}
       </p>
     </div>
@@ -98,7 +98,7 @@ export function FeaturesSection() {
   const [ref, inView] = useInView();
 
   return (
-    <section id="features" className="px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
+    <section id="features" className="px-4 py-20 sm:px-6 sm:py-28">
       <div ref={ref} className="mx-auto max-w-7xl">
         <div
           className="text-center"

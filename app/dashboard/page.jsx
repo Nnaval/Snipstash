@@ -6,7 +6,7 @@ import SnippetList from "@/components/dashboard/SnippetList";
 import SearchFilterBar from "@/components/dashboard/SearchFilterBar";
 import ActiveFilters from "@/components/dashboard/ActiveFilters";
 import DashboardStat from "@/components/dashboard/DashboardStat";
-import ExportButton from "@/components/dashboard/ExportButton";
+import ShareProfileButton from "@/components/dashboard/ShareProfileButton";
 
 function buildOrderBy(sort) {
   switch (sort) {
@@ -103,24 +103,24 @@ export default async function DashboardPage({ searchParams }) {
             value={totalCollections}
             label={totalCollections === 1 ? "Collection" : "Collections"}
           />
-          <ExportButton />
+          <ShareProfileButton userId={session.user.id} />
         </div>
       </div>
 
-      <div className="mb-4">
+      <div className="mb-3">
         <SearchFilterBar tags={userTags} collections={collections} />
       </div>
 
-      <div className="mb-6">
+      <div className="mb-12">
         <ActiveFilters collections={collections} />
       </div>
 
       {hasFilters && snippets.length === 0 ? (
         <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-border/50 py-16">
-          <p className="mb-2 text-lg font-semibold text-foreground">
+          <p className="mb-2 text-xl font-semibold text-foreground">
             No snippets found
           </p>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-base text-muted-foreground">
             Try adjusting your search or filters.
           </p>
         </div>

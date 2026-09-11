@@ -1,10 +1,10 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import { CodePreview } from "./CodePreview";
 
-export function HeroSection() {
+export function HeroSection({ isLoggedIn }) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -14,7 +14,7 @@ export function HeroSection() {
   }, []);
 
   return (
-    <section className="relative overflow-hidden px-4 pb-20 pt-16 sm:px-6 sm:pb-28 sm:pt-24 lg:px-8 lg:pb-32 lg:pt-28">
+    <section className="relative overflow-hidden px-4 pb-20 pt-16 sm:px-6 sm:pb-28 sm:pt-24 lg:pb-32 lg:pt-28">
       {/* Animated background blobs — drifting glow */}
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
         <div className="animate-glow-drift absolute -left-32 top-0 h-[500px] w-[500px] rounded-full bg-accent/15 blur-[100px]" />
@@ -71,11 +71,10 @@ export function HeroSection() {
             }}
           >
             <a
-              href="/register"
+              href={isLoggedIn ? "/dashboard" : "/register"}
               className="group inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3.5 text-sm font-semibold text-accent-foreground shadow-lg shadow-accent/25 transition-all duration-300 hover:bg-accent-hover hover:shadow-xl hover:shadow-accent/30 hover:-translate-y-0.5"
             >
-              Get Started Free
-              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+              {isLoggedIn ? "Go to Dashboard" : "Get Started Free"}
             </a>
             <a
               href="#features"
