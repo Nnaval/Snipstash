@@ -58,8 +58,9 @@ export function HeroSection({ isLoggedIn }) {
               transition: "opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1) 240ms, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) 240ms",
             }}
           >
-            Save, tag, and find your code snippets in seconds. SnipStash helps
-            developers keep their most-used code at their fingertips.
+            Save, tag, and find your code snippets in seconds, then share them
+            with anyone via a link. SnipStash helps developers keep their
+            most-used code at their fingertips.
           </p>
 
           <div
